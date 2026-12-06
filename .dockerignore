@@ -2,3 +2,6 @@
 !Dockerfile.train
 !requirements-train.txt
 !train.py
+!Dockerfile.api
+!requirements-api.txt
+!app.py
