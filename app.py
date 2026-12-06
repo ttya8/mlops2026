@@ -40,6 +40,9 @@ app = FastAPI(title="Inside Airbnb: Прогноз стоимости прожи
 
 @app.post("/predict", response_model=Prediction)
 def predict(listing: Listing, request: Request):
-    row = {k: v for k, v in listing.model_dump().items() if v is not None}
+    row = {
+        key: float("nan") if value is None else value
+        for key, value in listing.model_dump().items()
+    }
     prediction = request.app.state.pipeline.predict(pd.DataFrame([row]))
     return Prediction(predicted_price=round(float(prediction[0]), 2))
