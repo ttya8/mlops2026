@@ -1,0 +1,33 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    env_file:
+      - .env
+    environment:
+      S3_BUCKET: ${S3_BUCKET:-mlops26-course-bucket}
+      S3_KEY: ${S3_KEY:-prepared/listings.csv}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-https://storage.yandexcloud.net}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-ru-central1}
+      MODEL_PATH: /artifacts/model.pkl
+    volumes:
+      - model-data:/artifacts
+
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      MODEL_PATH: /artifacts/model.pkl
+    volumes:
+      - model-data:/artifacts:ro
+    ports:
+      - "127.0.0.1:8023:8000"
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
+volumes:
+  model-data:
