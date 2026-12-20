@@ -224,3 +224,11 @@ __marimo__/
 
 data/
 .DS_Store
+
+# Локальные эксперименты MLflow
+/mlflow.db*
+/mlruns/
+/mlartifacts/
+
+# Обученная модель
+/model.pkl
